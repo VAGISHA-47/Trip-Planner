@@ -93,6 +93,24 @@
   border-color: #adb5bd;
 }
 
+.apply-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.8rem;
+  background: linear-gradient(135deg, #0891b2, #22d3ee);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.apply-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(8, 145, 178, 0.3);
+}
+
 /* Packages Content */
 .packages-content {
   width: 100%;

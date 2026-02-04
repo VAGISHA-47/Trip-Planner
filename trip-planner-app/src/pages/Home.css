@@ -54,25 +54,42 @@
 .search-bar {
   display: flex;
   gap: 1rem;
-  background: #fff;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.18), rgba(14, 116, 144, 0.12));
   padding: 1rem;
   border-radius: 50px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
   flex-wrap: wrap;
+  align-items: stretch;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.search-bar:hover {
+  box-shadow: 0 16px 50px rgba(15, 23, 42, 0.25);
+  transform: translateY(-1px);
 }
 
 .search-field {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
   flex: 1;
-  min-width: 150px;
-  padding: 0.5rem;
+  min-width: 180px;
+  padding: 0.6rem 0.9rem;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.9), rgba(240, 249, 255, 0.95));
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 16px;
+  position: relative;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
-.search-icon {
-  font-size: 1.3rem;
-  color: #0891b2;
+.search-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
 }
 
 .search-field input,
@@ -80,9 +97,49 @@
   border: none;
   outline: none;
   font-size: 1rem;
-  flex: 1;
+  width: 100%;
   color: #333;
   background: transparent;
+  padding: 0.2rem 0;
+}
+
+.search-field input:focus,
+.search-field select:focus {
+  color: #0f172a;
+}
+
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 10;
+  padding: 0.35rem;
+}
+
+.suggestion-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #0f172a;
+  transition: background 0.2s ease;
+}
+
+.suggestion-item:hover,
+.suggestion-item:focus {
+  background: #e2f3f8;
+  outline: none;
 }
 
 .search-btn {
@@ -94,6 +151,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+  min-width: 140px;
 }
 
 .search-btn:hover {

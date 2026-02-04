@@ -42,10 +42,10 @@ const PackageDetails = () => {
         style={{ backgroundImage: `url(${destination.image})` }}
       >
         <div className="hero-overlay"></div>
+        <button onClick={() => navigate(-1)} className="back-button">
+          ← Back
+        </button>
         <div className="hero-content" data-aos="fade-up">
-          <button onClick={() => navigate(-1)} className="back-button">
-            ← Back
-          </button>
           <h1>{destination.country}</h1>
           <p>{destination.title}</p>
           <div className="hero-tags">
@@ -132,8 +132,8 @@ const PackageDetails = () => {
 
             <div className="contact-info">
               <h4>Need Help?</h4>
-              <p>📞 +1 (555) 123-4567</p>
-              <p>✉️ info@wanderwave.com</p>
+              <p>Phone: +91 9399662271</p>
+              <p>Email: info@wanderwave.com</p>
             </div>
           </div>
         </aside>

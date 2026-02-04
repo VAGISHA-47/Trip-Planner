@@ -57,19 +57,19 @@ const Footer = () => {
           <h4 className="footer-heading">Contact Info</h4>
           <ul className="footer-contact">
             <li>
-              <span className="contact-icon">📍</span>
+              <span className="contact-label">Address:</span>
               123 Travel Street, NY 10001
             </li>
             <li>
-              <span className="contact-icon">📞</span>
-              +1 (555) 123-4567
+              <span className="contact-label">Phone:</span>
+              +91 9399662271
             </li>
             <li>
-              <span className="contact-icon">✉️</span>
+              <span className="contact-label">Email:</span>
               info@travelpro.com
             </li>
             <li>
-              <span className="contact-icon">🕐</span>
+              <span className="contact-label">Hours:</span>
               Mon - Fri: 9AM - 6PM
             </li>
           </ul>

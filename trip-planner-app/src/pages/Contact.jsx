@@ -53,28 +53,28 @@ const Contact = () => {
         <div className="container">
           <div className="info-cards">
             <div className="info-card" data-aos="fade-up">
-              <div className="info-icon">📍</div>
+              <div className="info-icon">Address</div>
               <h3>Visit Us</h3>
               <p>123 Travel Street</p>
               <p>New York, NY 10001</p>
             </div>
 
             <div className="info-card" data-aos="fade-up" data-aos-delay="100">
-              <div className="info-icon">📞</div>
+              <div className="info-icon">Phone</div>
               <h3>Call Us</h3>
-              <p>+1 (555) 123-4567</p>
+              <p>+91 9399662271</p>
               <p>Mon - Fri: 9AM - 6PM</p>
             </div>
 
             <div className="info-card" data-aos="fade-up" data-aos-delay="200">
-              <div className="info-icon">✉️</div>
+              <div className="info-icon">Email</div>
               <h3>Email Us</h3>
               <p>info@wanderwave.com</p>
               <p>support@wanderwave.com</p>
             </div>
 
             <div className="info-card" data-aos="fade-up" data-aos-delay="300">
-              <div className="info-icon">🌐</div>
+              <div className="info-icon">Social</div>
               <h3>Follow Us</h3>
               <div className="social-links">
                 <a href="https://facebook.com">Facebook</a>
@@ -202,23 +202,6 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="map-section" data-aos="fade-up">
-        <div className="container">
-          <h2>Find Our Office</h2>
-          <div className="map-container">
-            <iframe
-              title="Office Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1635345678901!5m2!1sen!2s"
-              width="100%"
-              height="450"
-              style={{ border: 0, borderRadius: '15px' }}
-              allowFullScreen=""
-              loading="lazy"
-            ></iframe>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

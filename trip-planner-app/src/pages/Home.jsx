@@ -17,6 +17,8 @@ const Home = () => {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState([]);
+  const [travelDate, setTravelDate] = useState('');
+  const [budget, setBudget] = useState('');
 
   useEffect(() => {
     AOS.init({
@@ -41,10 +43,22 @@ const Home = () => {
     setSuggestions(matches);
   };
 
-  const onSelectCountry = (name) => {
+  const onSelectCountry = (event, name) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
     setQuery(name);
     setSuggestions([]);
-    navigate(`/packages?country=${encodeURIComponent(name)}`);
+  };
+
+  const onSearch = () => {
+    const params = new URLSearchParams();
+    if (query) params.set('country', query);
+    if (travelDate) params.set('date', travelDate);
+    if (budget) params.set('budget', budget);
+    const queryString = params.toString();
+    navigate(queryString ? `/packages?${queryString}` : '/packages');
   };
 
   return (
@@ -65,14 +79,17 @@ const Home = () => {
         <div className="hero-content">
           <h1 data-aos="fade-up">Explore The World With Us</h1>
           <p data-aos="fade-up" data-aos-delay="200">
-            Discover amazing destinations and create unforgettable memories
+            Plan refined journeys and create lasting memories
           </p>
           
           {/* Search Bar */}
           <div className="search-bar" data-aos="fade-up" data-aos-delay="400">
             <div className="search-field">
-              <span className="search-icon">📍</span>
+              <label className="search-label" htmlFor="destination">
+                Destination
+              </label>
               <input
+                id="destination"
                 type="text"
                 placeholder="Search any country..."
                 value={query}
@@ -86,7 +103,7 @@ const Home = () => {
                       key={c.code}
                       type="button"
                       className="suggestion-item"
-                      onClick={() => onSelectCountry(c.name)}
+                      onClick={(event) => onSelectCountry(event, c.name)}
                     >
                       {c.name}
                     </button>
@@ -95,19 +112,34 @@ const Home = () => {
               )}
             </div>
             <div className="search-field">
-              <span className="search-icon">📅</span>
-              <input type="date" />
+              <label className="search-label" htmlFor="travel-date">
+                Travel Date
+              </label>
+              <input
+                id="travel-date"
+                type="date"
+                value={travelDate}
+                onChange={(e) => setTravelDate(e.target.value)}
+              />
             </div>
             <div className="search-field">
-              <span className="search-icon">💰</span>
-              <select>
-                <option>Any Budget</option>
-                <option>Under $1000</option>
-                <option>$1000 - $1500</option>
-                <option>Above $1500</option>
+              <label className="search-label" htmlFor="budget">
+                Budget
+              </label>
+              <select
+                id="budget"
+                value={budget}
+                onChange={(e) => setBudget(e.target.value)}
+              >
+                <option value="">Any Budget</option>
+                <option value="under-1000">Under $1000</option>
+                <option value="1000-1500">$1000 - $1500</option>
+                <option value="above-1500">Above $1500</option>
               </select>
             </div>
-            <button className="search-btn">Search</button>
+            <button className="search-btn" type="button" onClick={onSearch}>
+              Search
+            </button>
           </div>
         </div>
       </section>
